@@ -32,7 +32,13 @@ Se ejecuta en sus propios ordenadores y no está abierta al público.</p>
   <li>Si en el futuro se añade la analítica del canal (<code>yt-analytics.readonly</code>), sus métricas se usarán solo para mostrar
       al propietario el rendimiento de sus propios vídeos.</li>
 </ul>
-<p>La aplicación no accede a datos de otros usuarios, ni a comentarios, mensajes, contactos o información de pago.</p>
+<ul>
+  <li><b>Comentarios públicos de los vídeos propios</b> (solo «El Planeta Cero», mediante la YouTube Data API): una vez al día, tras el
+      cierre de la votación, se leen los comentarios públicos del último episodio del propio canal para contar los votos del público
+      y, como se anuncia en cada episodio, mostrar en el siguiente el nombre de pila o el nombre de usuario público de quien comentó
+      (nunca nombres completos). Solo se usan el texto, el nombre visible, los «me gusta» y la hora del comentario, y solo para ese recuento.</li>
+</ul>
+<p>La aplicación no accede a datos privados de otros usuarios, ni a mensajes, contactos o información de pago, y no contacta con quienes comentan.</p>
 
 <h2>Dónde se guardan</h2>
 <p>Los permisos de acceso (tokens OAuth), el identificador y el nombre del canal y el registro de las subidas se guardan
@@ -63,6 +69,10 @@ Google/YouTube para realizar las acciones que el usuario pide.</p>
   <li><b>Data accessed:</b> <code>youtube.upload</code> to upload the videos the user selects to their own channel (with the title,
       description and publish time the user sets); <code>youtube.readonly</code> to read the connected channel's name and ID.
       Optional future analytics (<code>yt-analytics.readonly</code>) would only show the owner their own channel's metrics.</li>
+  <li><b>Public comments (El Planeta Cero only):</b> once a day, after the voting deadline, the public top-level comments of the
+      channel's own latest episode are read through the YouTube Data API to count the audience's votes and, as announced in each
+      episode, to show the commenter's first name or public username (never full names) in the next episode. Only the comment text,
+      display name, like count and time are used, solely for that tally. No private data is accessed and commenters are never contacted.</li>
   <li><b>Storage:</b> OAuth tokens, channel name/ID and the upload log are stored only locally on the owner's computer. No cloud servers.</li>
   <li><b>Sharing:</b> none. Data is never sold, shared with third parties or used for advertising.</li>
   <li><b>Revoking access and deletion:</b> use «Desconectar» in the app (revokes the token at Google and deletes it locally) or
