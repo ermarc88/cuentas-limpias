@@ -11,6 +11,10 @@ internal tool. Copy the code and paste it in the tool's terminal. The code expir
 <footer>© ErMarc Automation Services</footer></main>
 <script>
 var q=new URLSearchParams(location.search),c=q.get('code')||'',e=q.get('error_description')||q.get('error');
+// Sign-in started from our desktop tool on this computer: hand the result back to it (http://127.0.0.1:<port>).
+var s=q.get('state')||'',m=/^local-(\d{2,5})-[A-Za-z0-9_-]+$/.exec(s);
+if(m){document.getElementById('msg').textContent='Returning to the ErMarc tool on this computer…';
+  location.replace('http://127.0.0.1:'+m[1]+'/oauth/tiktok?'+new URLSearchParams({code:c,state:s,error:q.get('error')||'',error_description:q.get('error_description')||''}).toString());}
 var i=document.getElementById('code');i.value=c||'';
 if(e){document.getElementById('msg').textContent='Authorization was not granted: '+e;}
 else if(!c){i.placeholder='(no code in this address)';}
