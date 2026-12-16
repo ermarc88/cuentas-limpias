@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Authorization · ErMarc Automation Services</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<nav><a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
+<h1>Authorization</h1>
+<p id="msg">This page receives the authorization code after you connect one of our own accounts (TikTok, Instagram) to our
+internal tool. Copy the code and paste it in the tool's terminal. The code expires in a few minutes and is not stored on this page.</p>
+<p><input id="code" readonly style="width:100%;font:15px monospace;padding:10px" aria-label="Authorization code"></p>
+<p><button id="copy" type="button">Copy code</button> <span id="ok" class="s"></span></p>
+<section class="es" lang="es"><p>Copia el código y pégalo en la terminal de la herramienta. Caduca en unos minutos y esta página no lo guarda.</p></section>
+<footer>© ErMarc Automation Services</footer></main>
+<script>
+var q=new URLSearchParams(location.search),c=q.get('code')||'',e=q.get('error_description')||q.get('error');
+var i=document.getElementById('code');i.value=c||'';
+if(e){document.getElementById('msg').textContent='Authorization was not granted: '+e;}
+else if(!c){i.placeholder='(no code in this address)';}
+document.getElementById('copy').onclick=function(){i.select();navigator.clipboard.writeText(i.value).then(function(){document.getElementById('ok').textContent='Copied ✓';});};
+</script></body></html>
